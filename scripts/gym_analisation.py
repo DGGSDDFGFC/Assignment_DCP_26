@@ -1,8 +1,17 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from datetime import datetime
 
 # Load the data
 df = pd.read_csv("data/gym_training.csv", parse_dates=["date"], date_format="%m/%d/%Y")
+
+#changes yes and no to numbers for easier working with data
+df.loc[df["personal_record"] == "yes", "personal_record"] = 1
+df.loc[df["personal_record"] == "no", "personal_record"] = 0
+
+#checked for any miss spelling in rows (none were found)
+print(df["workout_type"].unique())
+print(df["muscle_group"].unique())
 
 # ---------- colors ----------
 RESET = "\033[0m"
@@ -25,39 +34,74 @@ TITLE = [
     " ███    █   █   █      █   █   █ █   █  ████ █   █ █████ █   █  ███ ",
 ]
 
+#-------functions--------
+
+def add_row():
+    today = datetime.now()
+    date = today.strftime("%m/%d/%Y")
+    day = today.strftime("%a")
+
+    wrkt_type=input("input workout exercise: ")
+    musc_group = input("input muscle group: ")
+    duration = int(input("input workout duration: "))
+    total_sets = input("input amount of sets: ")
+    total_reps = input("input amount of reps: ")
+    max_weight = int(input("input maximum workout weight: "))
+    pr = input("is it a PR (yes/no)? ")
+    while pr != "yes" and pr != "no":
+        print("wrong input!")
+        pr = input("is it a PR (yes/no)? ")
+    if pr == "yes":
+        pr = 1
+    else:
+        pr = 0
+    rest = int(input("input rest time: "))
+
+    df.loc[len(df)] = [date, day, wrkt_type, musc_group, duration,
+                   total_sets, total_reps, max_weight, pr, rest]
+    
+    df.to_csv("data/gym_training.csv", index=False, date_format="%m/%d/%Y")
+    pass
+
 
 while True:
-    # ---------- big header ----------
+    #header
     print("\n" + CYAN + "═" * WIDTH + RESET)
     print()
     for line in TITLE:
         print(BOLD + YELLOW + line.center(WIDTH) + RESET)
     print()
-    print(DIM + "track  •  view  •  analyse your workouts".center(WIDTH) + RESET)
+    print(DIM + "track  .  view  .  analyse".center(WIDTH) + RESET)
     print(CYAN + "═" * WIDTH + RESET)
 
-    # ---------- section 1 ----------
+    #section1
     print("\n" + BOLD + GREEN + "  SECTION 1  │  ADD DATA  ".center(WIDTH, "─") + RESET)
     print(f"     {GREEN}[1]{RESET}  Add another row")
 
-    # ---------- section 2 ----------
+    #section2
     print("\n" + BOLD + BLUE + "  SECTION 2  │  VIEW DATA  ".center(WIDTH, "─") + RESET)
     print(f"     {BLUE}[2]{RESET}  Print selected day")
     print(f"     {BLUE}[3]{RESET}  Print selected exercise")
     print(f"     {BLUE}[4]{RESET}  Print selected muscle group")
 
-    # ---------- section 3 ----------
-    print("\n" + BOLD + MAGENTA + "  SECTION 3  │  ANALYSIS  ".center(WIDTH, "─") + RESET)
-    print(f"     {MAGENTA}[2]{RESET}  Print selected day")
-    print(f"     {MAGENTA}[3]{RESET}  Print selected exercise")
-    print(f"     {MAGENTA}[4]{RESET}  Print selected muscle group")
+    #section3
+    print("\n" + BOLD + MAGENTA + "  SECTION 3  │  GRAPHS  ".center(WIDTH, "─") + RESET)
+    print(f"     {MAGENTA}[5]{RESET}  Weight progress for an exercise")
+    print(f"     {MAGENTA}[6]{RESET}  Share of exercises per muscle group")
+    print(f"     {MAGENTA}[7]{RESET}  Most trained muscle group")
 
-    # ---------- exit ----------
+    #section4
+    print("\n" + BOLD + YELLOW + "  SECTION 4  │  STATISTICS  ".center(WIDTH, "─") + RESET)
+    print(f"     {YELLOW}[8]{RESET}  Personal record rate per muscle group")
+    print(f"     {YELLOW}[9]{RESET}  Rest time vs total time per exercise")
+    print(f"     {YELLOW}[10]{RESET} Training volume per muscle group")
+
+    #exit
     print("\n" + CYAN + "─" * WIDTH + RESET)
     print(f"     {RED}[0]{RESET}  Exit")
     print(CYAN + "─" * WIDTH + RESET)
 
-    choice = input(f"\n  {BOLD}Choose an option: {RESET}").strip()
+    choice = int(input(f"\n  {BOLD}Choose an option: {RESET}"))
 
-    if choice == "0":
+    if choice == 0:
         break
