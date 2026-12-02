@@ -6,7 +6,7 @@ date,day,workout_type,muscle_group,duration_minutes,total_sets,total_reps,max_we
 10/21/2026,Wed,calf extension,calf,16,3,90,66.0,0,10
 10/21/2026,Wed,outer thigh,thigh,10,3,36,55.0,1,7
 10/22/2026,Thu,standing chest press,chest,9,3,36,82.0,1,6
-10/22/2026,Thu,incline chest press,chest,11,3,36,45.0,0,7
+10/22/2026,Thu,incline bench press,chest,11,3,36,45.0,0,7
 10/22/2026,Thu,pulldown,back,7,3,36,52.0,0,4
 10/22/2026,Thu,triceps extension,triceps,10,3,36,46.0,0,6
 10/22/2026,Thu,biceps curl (machine),biceps,8,3,36,21.0,0,4
@@ -91,7 +91,7 @@ date,day,workout_type,muscle_group,duration_minutes,total_sets,total_reps,max_we
 11/06/2026,Fri,outer thigh,thigh,5,3,36,45.0,0,2
 11/06/2026,Fri,abs curl,abs,5,3,45,91.0,0,3
 11/09/2026,Mon,bench press,chest,12,3,32,70.0,0,8
-11/09/2026,Mon,incline chest press,chest,8,3,45,30.0,0,5
+11/09/2026,Mon,incline bench press,chest,8,3,45,30.0,0,5
 11/09/2026,Mon,standing chest press,chest,8,3,45,64.0,0,6
 11/09/2026,Mon,triceps extension,triceps,6,3,45,36.0,0,3
 11/09/2026,Mon,reverse triceps extension,triceps,6,3,45,17.5,0,4
@@ -112,7 +112,7 @@ date,day,workout_type,muscle_group,duration_minutes,total_sets,total_reps,max_we
 11/11/2026,Wed,leg press,legs,9,3,45,59.0,0,6
 11/11/2026,Wed,calf extension,calf,8,3,90,59.0,0,4
 11/11/2026,Wed,outer thigh,thigh,5,3,45,41.0,0,3
-11/12/2026,Thu,incline chest press,chest,6,3,45,35.0,0,3
+11/12/2026,Thu,incline bench press,chest,6,3,45,35.0,0,3
 11/12/2026,Thu,standing chest press,chest,5,3,45,54.0,0,3
 11/12/2026,Thu,pulldown,back,6,3,45,39.0,0,4
 11/12/2026,Thu,seated cable row,back,9,3,45,77.0,0,6
