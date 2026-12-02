@@ -16,16 +16,14 @@ def load_data():
     df["personal_record"] = df["personal_record"].replace({"yes": 1, "no": 0})
 
     # 4. missing values: count them (df.isna()) and drop those rows
+    df = df.dropna()
 
     # 5. duplicates: count them (df.duplicated()) and drop them
+    df = df.drop_duplicates()
 
-    # 6. impossible values: negative numbers, rest > duration,
-    #    sets outside 1-10, PR not 0 or 1 -> count and drop
-
-    # 7. day vs date: check "day" matches the date (.dt.strftime("%a")) and fix it
-
-    # 8. report: print rows loaded and what each step found/removed
-
+    # 6. day vs date: check "day" matches the date (.dt.strftime("%a")) and fix it
+    real_day = df["date"].dt.strtime("%a")
+    df["day"] = real_day
     return df
 
 
