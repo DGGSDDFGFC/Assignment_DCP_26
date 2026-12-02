@@ -111,10 +111,10 @@ No – not by weight, at least for now
 **Legs** – 245 minutes, about 24% of all training time.
 
 | Muscle group | Minutes |
-|---|---|---|
+|---|---|
 | legs | 245 |
-| ... | ... | ... |
-| forearms | 36 | 3.5% |
+| ... | ... |
+| forearms | 36 |
 
 Abs, thigh and forearms get the least.
 
