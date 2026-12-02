@@ -84,6 +84,26 @@ def show_day():
     input("press Enter to continue... ")
     pass
 
+def show_exercise():
+    print(sorted(df["workout_type"].unique()))
+    exercise = input("\nSelect exersice to show data for: ")
+
+    ex = df[df["workout_type"] == exercise]
+    print(ex[["date", "total_sets", "total_reps", "max_weight_kg", "personal_record"]].to_string(index=False))
+
+    input("press Enter to continue... ")
+    pass
+
+def show_muscle_group():
+    print(sorted(df["muscle_group"].unique()))
+    muscle = input("\nSelect muscle group to show data for: ")
+
+    muscle_group = df[df["muscle_group"] == muscle]
+    print(muscle_group[["date", "total_sets", "workout_type", "total_reps", "max_weight_kg"]].to_string(index=False))
+
+    input("press Enter to continue... ")
+    pass
+
 while True:
     #header
     print("\n" + CYAN + "═" * WIDTH + RESET)
@@ -130,3 +150,7 @@ while True:
             add_row()
         case 2:
             show_day()
+        case 3:
+            show_exercise()
+        case 4:
+            show_muscle_group()
