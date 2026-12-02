@@ -29,6 +29,13 @@ TITLE = [
 
 #-------functions--------
 
+def pick(col):
+    items = sorted(df[col].unique())
+    for i, item in enumerate(items):
+        print(f"{i+1}. {item}")
+    n = int(input("\nselect number: "))
+    return items[n - 1]
+
 #section1
 def add_row():
     date = pd.Timestamp(datetime.now().date())
@@ -75,8 +82,7 @@ def show_day():
     input("press Enter to continue... ")
 
 def show_exercise():
-    print(sorted(df["workout_type"].unique()))
-    exercise = input("\nSelect exersice to show data for: ")
+    exercise = pick("workout_type")
 
     ex = df[df["workout_type"] == exercise]
     print(ex[["date", "total_sets", "total_reps", "max_weight_kg", "personal_record"]].to_string(index=False))
@@ -84,8 +90,7 @@ def show_exercise():
     input("press Enter to continue... ")
 
 def show_muscle_group():
-    print(sorted(df["muscle_group"].unique()))
-    muscle = input("\nSelect muscle group to show data for: ")
+    muscle = pick("muscle_group")
 
     muscle_group = df[df["muscle_group"] == muscle]
     print(muscle_group[["date", "total_sets", "workout_type", "total_reps", "max_weight_kg"]].to_string(index=False))
@@ -94,8 +99,7 @@ def show_muscle_group():
 
 #section3
 def progress():
-    print(sorted(df["workout_type"].unique()))
-    exercise = input("\nSelect exersice to show data for: ")
+    exercise = pick("workout_type")
 
     ex = df[df["workout_type"] == exercise]
 
@@ -107,8 +111,7 @@ def progress():
     plt.show()
 
 def exercise_share():
-    print(sorted(df["muscle_group"].unique()))
-    muscle = input("\nSelect muscle group to show data for: ")
+    muscle = pick("muscle_group")
 
     selected = df[df["muscle_group"] == muscle]
     exercise_groups = selected.groupby("workout_type")["duration_minutes"].sum()
@@ -137,8 +140,7 @@ def pr_rate():
     input("press Enter to continue... ")
 
 def rest_total_diff():
-    print(sorted(df["workout_type"].unique()))
-    exercise = input("\nSelect exersice to show data for: ")
+    exercise = pick("workout_type")
 
     ex = df[df["workout_type"] == exercise]
 
@@ -149,8 +151,7 @@ def rest_total_diff():
 
 def total_volume():
     df["volume"] = df["total_reps"] * df["max_weight_kg"]
-    print(sorted(df["muscle_group"].unique()))
-    muscle = input("\nSelect muscle group to show data for: ")
+    muscle = pick("muscle_group")
 
     muscle_group = df[df["muscle_group"] == muscle]
 
