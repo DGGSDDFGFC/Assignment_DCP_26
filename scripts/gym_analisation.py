@@ -34,6 +34,11 @@ def pick(col):
     for i, item in enumerate(items):
         print(f"{i+1}. {item}")
     n = int(input("\nselect number: "))
+
+    while 1 <= n <= len(items):
+        print("choose right number!")
+        n = int(input("\nselect number: "))
+
     return items[n - 1]
 
 #section1
