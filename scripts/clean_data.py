@@ -22,7 +22,7 @@ def load_data():
     df = df.drop_duplicates()
 
     # 6. day vs date: check "day" matches the date (.dt.strftime("%a")) and fix it
-    real_day = df["date"].dt.strtime("%a")
+    real_day = df["date"].dt.strftime("%a")
     df["day"] = real_day
 
     df.to_csv("data/gym_training_cleaned.csv", index=False, date_format="%m/%d/%Y")
