@@ -134,7 +134,23 @@ def most_trained():
 #section4
 
 def pr_rate():
-    pass
+    prs = df.groupby("muscle_group")["personal_record"].sum()
+
+    print(prs)
+    input("press Enter to continue... ")
+
+def rest_total_diff():
+    print(sorted(df["workout_type"].unique()))
+    exercise = input("\nSelect exersice to show data for: ")
+
+    ex = df[df["workout_type"] == exercise]
+
+    difference = ex["duration_minutes"].mean() - ex["rest_minutes"].mean()
+
+    print(f"Average difference for {exercise}: {difference}")
+    input("press Enter to continue... ")
+
+
 
 
 while True:
@@ -193,3 +209,7 @@ while True:
             exercise_share()
         case 7:
             most_trained()
+        case 8:
+            pr_rate()
+        case 9:
+            rest_total_diff()
