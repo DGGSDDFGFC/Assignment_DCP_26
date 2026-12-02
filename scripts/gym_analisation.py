@@ -29,6 +29,7 @@ TITLE = [
 
 #-------functions--------
 
+# shows a numbered list and returns the one the user picks
 def pick(col):
     items = sorted(df[col].unique())
     for i, item in enumerate(items):
@@ -42,6 +43,7 @@ def pick(col):
     return items[n - 1]
 
 #section1
+# adds new exercises for today or a chosen date and saves them
 def add_row():
     date = pd.Timestamp(datetime.now().date())
 
@@ -79,6 +81,7 @@ def add_row():
 
 #section2
 
+# prints all exercises from one selected day
 def show_day():
     date = input("select date (MM/DD/YYYY): ")
 
@@ -86,6 +89,7 @@ def show_day():
 
     input("press Enter to continue... ")
 
+# prints all records of one selected exercise
 def show_exercise():
     exercise = pick("workout_type")
 
@@ -94,6 +98,7 @@ def show_exercise():
 
     input("press Enter to continue... ")
 
+# prints all records of one selected muscle group
 def show_muscle_group():
     muscle = pick("muscle_group")
 
@@ -103,6 +108,7 @@ def show_muscle_group():
     input("press Enter to continue... ")
 
 #section3
+# line chart of max weight over time for one exercise
 def progress():
     exercise = pick("workout_type")
 
@@ -111,10 +117,12 @@ def progress():
     plt.plot(ex["date"], ex["max_weight_kg"], marker="o")
     plt.xlabel("Date")
     plt.ylabel("Max weight (kg)")
+    plt.title(f"Progress chart for {exercise}")
     plt.grid(alpha=0.3)
     plt.xticks(rotation=45)
     plt.show()
 
+# pie chart of time spent on each exercise in one muscle group
 def exercise_share():
     muscle = pick("muscle_group")
 
@@ -126,6 +134,7 @@ def exercise_share():
     plt.show()
 
 
+# bar chart of total minutes for each muscle group
 def most_trained():
     mins = df.groupby("muscle_group")["duration_minutes"].sum()
 
@@ -138,12 +147,14 @@ def most_trained():
 
 #section4
 
+# prints number of personal records for each muscle group
 def pr_rate():
     prs = df.groupby("muscle_group")["personal_record"].sum()
 
     print(prs)
     input("press Enter to continue... ")
 
+# prints average time without rest for one exercise
 def rest_total_diff():
     exercise = pick("workout_type")
 
@@ -154,6 +165,7 @@ def rest_total_diff():
     print(f"Average difference between rest and total durration for {exercise}: {difference}")
     input("press Enter to continue... ")
 
+# prints average volume (reps x weight) for one muscle group
 def total_volume():
     df["volume"] = df["total_reps"] * df["max_weight_kg"]
     muscle = pick("muscle_group")
