@@ -104,6 +104,7 @@ def show_muscle_group():
     input("press Enter to continue... ")
     pass
 
+#section3
 def progress():
     print(sorted(df["workout_type"].unique()))
     exercise = input("\nSelect exersice to show data for: ")
@@ -121,9 +122,12 @@ def exercise_share():
     print(sorted(df["muscle_group"].unique()))
     muscle = input("\nSelect muscle group to show data for: ")
 
-    muscle_group = df[df["muscle_group"] == muscle]
+    selected = df[df["muscle_group"] == muscle]
+    exercise_groups = selected.groupby("workout_type")["duration_minutes"].sum()
 
-    plt.pie(muscle_group["duration_minutes"], labels=muscle_group["workout_type"])
+    plt.pie(exercise_groups, labels=exercise_groups.index)
+    plt.title(f"Most time spent for each {muscle} exersice")
+    plt.show()
 
 while True:
     #header
@@ -177,3 +181,5 @@ while True:
             show_muscle_group()
         case 5:
             progress()
+        case 6:
+            exercise_share()
