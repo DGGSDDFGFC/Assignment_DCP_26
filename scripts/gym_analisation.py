@@ -120,6 +120,18 @@ def exercise_share():
     plt.title(f"Most time spent for each {muscle} exersice")
     plt.show()
 
+
+def most_trained():
+    mins = df.groupby("muscle_group")["duration_minutes"].sum()
+
+    plt.bar(mins.index, mins)
+    plt.title("Most trained muscle group")
+    plt.grid(alpha=0.3)
+    plt.ylabel("minutes")
+    plt.xticks(rotation=45)
+    plt.show()
+
+
 while True:
     #header
     print("\n" + CYAN + "═" * WIDTH + RESET)
@@ -174,3 +186,5 @@ while True:
             progress()
         case 6:
             exercise_share()
+        case 7:
+            most_trained()
