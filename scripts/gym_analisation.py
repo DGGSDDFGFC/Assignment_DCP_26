@@ -1,19 +1,10 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 from datetime import datetime
+from clean_data import load_data
 
-# Load the data
-df = pd.read_csv("data/gym_training.csv", parse_dates=["date"], date_format="%m/%d/%Y")
-
-#changes yes and no to numbers for easier working with data
-df.loc[df["personal_record"] == "yes", "personal_record"] = 1
-df.loc[df["personal_record"] == "no", "personal_record"] = 0
-
-#checked for any miss spelling in rows (none were found)
-print(df["workout_type"].unique())
-print(df["muscle_group"].unique())
-
-df.to_csv("data/gym_training.csv", index=False, date_format="%m/%d/%Y")
+# Load and clean the data (see clean_data.py)
+df = load_data()
 
 # ---------- colors ----------
 RESET = "\033[0m"
