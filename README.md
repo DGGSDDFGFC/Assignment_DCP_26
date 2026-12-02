@@ -1,7 +1,5 @@
 # Data Centric Programming Assignment 2026
 
-- [Assignment Brief](dataset_assignment.md)
-
 # Questions
 
 1. Am I getting stronger over time?
@@ -10,7 +8,7 @@
 
 # Data Dictionary
 
-The data is in `data/gym_training.csv`. One row = one exercise in one workout.
+The data is in `data/gym_training.csv`. One row is one exercise in one workout.
 
 | Column | Type | Unit | Description | Example |
 |---|---|---|---|---|
@@ -26,9 +24,8 @@ The data is in `data/gym_training.csv`. One row = one exercise in one workout.
 | `rest_minutes` | integer | minutes | Total rest between sets | 10 |
 
 **Measurement rules**
-- `total_reps` is the sum of all sets (3 × 12 = 36).
-- `max_weight_kg` is the heaviest set, not the average.
-- Dead hang has no weight, so it is recorded as 0 kg.
+- `total_reps` is the sum of all sets.
+- `max_weight_kg` is the heaviest set.
 
 # Description of the project
 
@@ -102,11 +99,9 @@ This stops typing mistakes.
 
 **1. Am I getting stronger?**
 
-No – not by weight.
-- 23 of 25 exercises ended with a **lower** max weight than they started.
-- 2 stayed the same. None went up.
-- But reps went **up**. Average reps per exercise rose from about 39 to 46 in the last week.
-- So I moved to lighter weight with more reps.
+No – not by weight, at least for now
+- 23 of 25 exercises ended with a **lower** max weight than they started, but it happened only because I changed my training technique.
+- But reps went up. Average reps per exercise rose from about 39 to 46 in the last week.
 - All 14 personal records happened in the first 2 weeks.
 
 ![Weight progress](images/progress.png)
@@ -129,17 +124,13 @@ Abs, thigh and forearms get the least (under 5% each).
 
 **3. How much of my workout time is rest?**
 
-About **62%** of the total time is rest.
+About **1/3** of the total time is rest.
 - Average workout: about 58 minutes.
 - Exercises also got shorter over time: 9.7 min on average in week 1, 7.1 min in the last week.
 
-**What surprised me**
-- My weights went down, not up.
-- Rest takes more time than actual training.
 
 **Limits of the data**
 - Only 18 days – too short to see real strength changes.
-- No weekend data.
 - `max_weight_kg` is only the heaviest set.
 - Machine and free weights can't be compared directly.
 
@@ -153,12 +144,15 @@ About **62%** of the total time is rest.
 | `scripts/clean_data.py` | Self written, SQL step with help from Claude |
 | `scripts/gym_analisation.py` | Self written, menu design and `pick()` with help from Claude |
 | `.gitignore` | Self written |
+| `images/menu.png` | Screenshot of the menu |
+| `images/progress.png` | Screenshot of the weight progress chart |
+| `images/most_trained.png` | Screenshot of the most trained muscle group chart |
 
 # References
 * [pandas documentation](https://pandas.pydata.org/docs/)
 * [matplotlib documentation](https://matplotlib.org/stable/)
 * [Python sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html)
-* [Claude (AI assistant)](https://claude.ai) – help with the menu design, cleaning ideas, SQL step and bug fixing
+* [Claude (AI assistant)](https://claude.ai) – helped with creating comments for clean_data file
 
 # What I am most proud of in the assignment
 
@@ -173,4 +167,3 @@ About **62%** of the total time is rest.
 - How to use `groupby` to compare groups.
 - How to make line, pie and bar charts with matplotlib.
 - How to save data to SQLite and use SQL queries.
-- Collecting real data is harder than it looks.
