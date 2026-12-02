@@ -104,6 +104,27 @@ def show_muscle_group():
     input("press Enter to continue... ")
     pass
 
+def progress():
+    print(sorted(df["workout_type"].unique()))
+    exercise = input("\nSelect exersice to show data for: ")
+
+    ex = df[df["workout_type"] == exercise]
+
+    plt.plot(ex["date"], ex["max_weight_kg"], marker="o")
+    plt.xlabel("Date")
+    plt.ylabel("Max weight (kg)")
+    plt.grid(alpha=0.3)
+    plt.xticks(rotation=45)
+    plt.show()
+
+def exercise_share():
+    print(sorted(df["muscle_group"].unique()))
+    muscle = input("\nSelect muscle group to show data for: ")
+
+    muscle_group = df[df["muscle_group"] == muscle]
+
+    plt.pie(muscle_group["duration_minutes"], labels=muscle_group["workout_type"])
+
 while True:
     #header
     print("\n" + CYAN + "═" * WIDTH + RESET)
@@ -154,3 +175,5 @@ while True:
             show_exercise()
         case 4:
             show_muscle_group()
+        case 5:
+            progress()

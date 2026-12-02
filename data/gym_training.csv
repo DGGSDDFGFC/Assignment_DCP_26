@@ -9,7 +9,7 @@ date,day,workout_type,muscle_group,duration_minutes,total_sets,total_reps,max_we
 10/22/2026,Thu,incline chest press,chest,11,3,36,45.0,0,7
 10/22/2026,Thu,pulldown,back,7,3,36,52.0,0,4
 10/22/2026,Thu,triceps extension,triceps,10,3,36,46.0,0,6
-10/22/2026,Thu,biceps curl,biceps,8,3,36,21.0,0,4
+10/22/2026,Thu,biceps curl (machine),biceps,8,3,36,21.0,0,4
 10/22/2026,Thu,hammer curl,biceps,7,3,36,15.0,0,3
 10/22/2026,Thu,lateral raise,shoulders,7,3,36,10.0,0,3
 10/22/2026,Thu,shoulder press (machine),shoulders,9,3,33,64.0,0,6
@@ -117,7 +117,7 @@ date,day,workout_type,muscle_group,duration_minutes,total_sets,total_reps,max_we
 11/12/2026,Thu,pulldown,back,6,3,45,39.0,0,4
 11/12/2026,Thu,seated cable row,back,9,3,45,77.0,0,6
 11/12/2026,Thu,triceps extension,triceps,7,3,45,36.0,0,4
-11/12/2026,Thu,biceps curl (machine),biceps,6,3,45,35.0,0,3
+11/12/2026,Thu,biceps curl (machine),biceps,6,3,45,18.0,0,3
 11/12/2026,Thu,shoulder press (machine),shoulders,8,3,45,32.0,0,6
 11/12/2026,Thu,cable fly,shoulders,6,3,45,7.0,0,2
 11/12/2026,Thu,dead hang,forearms,4,2,2,0.0,0,2
