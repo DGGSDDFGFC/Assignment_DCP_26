@@ -13,6 +13,8 @@ df.loc[df["personal_record"] == "no", "personal_record"] = 0
 print(df["workout_type"].unique())
 print(df["muscle_group"].unique())
 
+df.to_csv("data/gym_training.csv", index=False, date_format="%m/%d/%Y")
+
 # ---------- colors ----------
 RESET = "\033[0m"
 BOLD = "\033[1m"
@@ -36,33 +38,51 @@ TITLE = [
 
 #-------functions--------
 
+#section1
 def add_row():
-    today = datetime.now()
-    date = today.strftime("%m/%d/%Y")
-    day = today.strftime("%a")
+    date = pd.Timestamp(datetime.now().date())
 
-    wrkt_type=input("input workout exercise: ")
-    musc_group = input("input muscle group: ")
-    duration = int(input("input workout duration: "))
-    total_sets = input("input amount of sets: ")
-    total_reps = input("input amount of reps: ")
-    max_weight = int(input("input maximum workout weight: "))
-    pr = input("is it a PR (yes/no)? ")
-    while pr != "yes" and pr != "no":
-        print("wrong input!")
+    check = input("use today's date (y/n)? ")
+    if check == "n":
+        date = pd.to_datetime(input("enter date (MM/DD/YYYY): "), format="%m/%d/%Y")
+
+    day = date.strftime("%a")
+    n = int(input("how many exercises to add? "))
+
+    for i in range(n):
+        print(f"\nexercise {i + 1} of {n}")
+        wrkt_type = input("input workout exercise: ")
+        musc_group = input("input muscle group: ")
+        duration = int(input("input workout duration: "))
+        total_sets = int(input("input amount of sets: "))
+        total_reps = int(input("input amount of reps: "))
+        max_weight = float(input("input maximum workout weight: "))
         pr = input("is it a PR (yes/no)? ")
-    if pr == "yes":
-        pr = 1
-    else:
-        pr = 0
-    rest = int(input("input rest time: "))
+        while pr != "yes" and pr != "no":
+            print("wrong input!")
+            pr = input("is it a PR (yes/no)? ")
+        if pr == "yes":
+            pr = 1
+        else:
+            pr = 0
+        rest = int(input("input rest time: "))
 
-    df.loc[len(df)] = [date, day, wrkt_type, musc_group, duration,
-                   total_sets, total_reps, max_weight, pr, rest]
-    
+        df.loc[len(df)] = [date, day, wrkt_type, musc_group, duration,
+                           total_sets, total_reps, max_weight, pr, rest]
+
     df.to_csv("data/gym_training.csv", index=False, date_format="%m/%d/%Y")
-    pass
 
+    input("enter Enter to continue... ")
+
+#section2
+
+def show_day():
+    date = input("select date (MM/DD/YYYY): ")
+
+    print(df[df["date"] == date])
+
+    input("press Enter to continue... ")
+    pass
 
 while True:
     #header
@@ -103,5 +123,10 @@ while True:
 
     choice = int(input(f"\n  {BOLD}Choose an option: {RESET}"))
 
-    if choice == 0:
-        break
+    match choice:
+        case 0:
+            break
+        case 1:
+            add_row()
+        case 2:
+            show_day()
