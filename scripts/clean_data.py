@@ -6,10 +6,14 @@ def load_data():
 
     # 1. types: turn "date" into real dates (pd.to_datetime, errors="coerce")
     #    and number columns into numbers (pd.to_numeric, errors="coerce")
-    
+    df["date"] = pd.to_datetime(df["date"], format="%m/%d/%Y")
+
     # 2. text: strip spaces and lowercase workout_type and muscle_group
+    df["workout_type"] = df["workout_type"].str.strip().str.lower()
+    df["muscle_group"] = df["muscle_group"].str.strip().str.lower()
 
     # 3. PR: convert yes/no to 1/0
+    df["personal_record"] = df["personal_record"].replace({"yes": 1, "no": 0})
 
     # 4. missing values: count them (df.isna()) and drop those rows
 
