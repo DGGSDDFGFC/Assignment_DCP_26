@@ -73,7 +73,6 @@ def show_day():
     print(df[df["date"] == date])
 
     input("press Enter to continue... ")
-    pass
 
 def show_exercise():
     print(sorted(df["workout_type"].unique()))
@@ -83,7 +82,6 @@ def show_exercise():
     print(ex[["date", "total_sets", "total_reps", "max_weight_kg", "personal_record"]].to_string(index=False))
 
     input("press Enter to continue... ")
-    pass
 
 def show_muscle_group():
     print(sorted(df["muscle_group"].unique()))
@@ -93,7 +91,6 @@ def show_muscle_group():
     print(muscle_group[["date", "total_sets", "workout_type", "total_reps", "max_weight_kg"]].to_string(index=False))
 
     input("press Enter to continue... ")
-    pass
 
 #section3
 def progress():
@@ -147,10 +144,20 @@ def rest_total_diff():
 
     difference = ex["duration_minutes"].mean() - ex["rest_minutes"].mean()
 
-    print(f"Average difference for {exercise}: {difference}")
+    print(f"Average difference between rest and total durration for {exercise}: {difference}")
     input("press Enter to continue... ")
 
+def total_volume():
+    df["volume"] = df["total_reps"] * df["max_weight_kg"]
+    print(sorted(df["muscle_group"].unique()))
+    muscle = input("\nSelect muscle group to show data for: ")
 
+    muscle_group = df[df["muscle_group"] == muscle]
+
+    print(f"Average wolume for {muscle} is: {muscle_group["volume"].mean():.2f}")
+    input("press Enter to continue... ")
+
+    
 
 
 while True:
@@ -183,7 +190,7 @@ while True:
     print("\n" + BOLD + YELLOW + "  SECTION 4  │  STATISTICS  ".center(WIDTH, "─") + RESET)
     print(f"     {YELLOW}[8]{RESET}  Personal record rate per muscle group")
     print(f"     {YELLOW}[9]{RESET}  Rest time vs total time per exercise")
-    print(f"     {YELLOW}[10]{RESET} Training volume per muscle group")
+    print(f"     {YELLOW}[10]{RESET} Average training volume per muscle group")
 
     #exit
     print("\n" + CYAN + "─" * WIDTH + RESET)
@@ -213,3 +220,5 @@ while True:
             pr_rate()
         case 9:
             rest_total_diff()
+        case 10:
+            total_volume()
