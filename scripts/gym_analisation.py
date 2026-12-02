@@ -131,6 +131,11 @@ def most_trained():
     plt.xticks(rotation=45)
     plt.show()
 
+#section4
+
+def pr_rate():
+    pass
+
 
 while True:
     #header

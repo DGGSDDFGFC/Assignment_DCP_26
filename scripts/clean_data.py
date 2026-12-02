@@ -1,11 +1,11 @@
+import sqlite3
 import pandas as pd
 
 def load_data():
     """Load the CSV, clean it and print a short report."""
     df = pd.read_csv("data/gym_training.csv")
 
-    # 1. types: turn "date" into real dates (pd.to_datetime, errors="coerce")
-    #    and number columns into numbers (pd.to_numeric, errors="coerce")
+    # 1. types: turn "date" into real dates
     df["date"] = pd.to_datetime(df["date"], format="%m/%d/%Y")
 
     # 2. text: strip spaces and lowercase workout_type and muscle_group
@@ -15,15 +15,30 @@ def load_data():
     # 3. PR: convert yes/no to 1/0
     df["personal_record"] = df["personal_record"].replace({"yes": 1, "no": 0})
 
-    # 4. missing values: count them (df.isna()) and drop those rows
+    # 4. missing values: count them and drop those rows
     df = df.dropna()
 
-    # 5. duplicates: count them (df.duplicated()) and drop them
+    # 5. duplicates: count them and drop them
     df = df.drop_duplicates()
 
-    # 6. day vs date: check "day" matches the date (.dt.strftime("%a")) and fix it
+    # 6. day vs date: check "day" matches the date
     real_day = df["date"].dt.strftime("%a")
     df["day"] = real_day
+
+    # 7. SQL: save to a database, delete impossible rows, load it back sorted
+    conn = sqlite3.connect("data/gym.db")
+    df.to_sql("workouts", conn, if_exists="replace", index=False)
+
+    conn.execute("""
+        DELETE FROM workouts
+        WHERE max_weight_kg < 0
+           OR rest_minutes > duration_minutes
+           OR total_sets < 1
+    """)
+    conn.commit()
+
+    df = pd.read_sql("SELECT * FROM workouts ORDER BY date", conn, parse_dates=["date"])
+    conn.close()
 
     df.to_csv("data/gym_training_cleaned.csv", index=False, date_format="%m/%d/%Y")
 
