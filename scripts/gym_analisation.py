@@ -35,7 +35,7 @@ def pick(col):
         print(f"{i+1}. {item}")
     n = int(input("\nselect number: "))
 
-    while 1 <= n <= len(items):
+    while not 1 <= n <= len(items):
         print("choose right number!")
         n = int(input("\nselect number: "))
 
