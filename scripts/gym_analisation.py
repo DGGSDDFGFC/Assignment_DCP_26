@@ -61,7 +61,7 @@ def add_row():
         df.loc[len(df)] = [date, day, wrkt_type, musc_group, duration,
                            total_sets, total_reps, max_weight, pr, rest]
 
-    df.to_csv("data/gym_training.csv", index=False, date_format="%m/%d/%Y")
+    df.to_csv("data/gym_training_cleaned.csv", index=False, date_format="%m/%d/%Y")
 
     input("enter Enter to continue... ")
 
