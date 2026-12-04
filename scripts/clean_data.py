@@ -2,7 +2,6 @@ import sqlite3
 import pandas as pd
 
 def load_data():
-    """Load the CSV, clean it and print a short report."""
     df = pd.read_csv("data/gym_training.csv")
 
     #types: turn "date" into real dates
@@ -18,11 +17,8 @@ def load_data():
     # merge exercises that are the same
     df["workout_type"] = df["workout_type"].replace({"incline chest press": "incline bench press"})
 
-    #missing values: count them and drop those rows
+    #missing values
     df = df.dropna()
-
-    #duplicates: count them and drop them
-    df = df.drop_duplicates()
 
     #day vs date: check "day" matches the date
     real_day = df["date"].dt.strftime("%a")

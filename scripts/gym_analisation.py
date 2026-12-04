@@ -240,3 +240,6 @@ while True:
             rest_total_diff()
         case 10:
             total_volume()
+        case _:
+            print("Choose option from the list!")
+            input("Press Enter to continue... ")
